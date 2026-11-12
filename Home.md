@@ -39,6 +39,18 @@ Block, container, entity and chat logging with full rollback and restore for Pap
 /up undo                                 Revert the last rollback
 ```
 
+## Recent additions
+
+- **Command rollback:** undo `/fill`, `/setblock` and `/clone` with `#command`, see [[Rollback and Restore]]
+- **Investigation:** `/up investigate` and `/up timeline` show suspects, causes and a chronological history, see [[Investigation and Alerts]]
+- **Alerts:** X-ray and other anomaly detection with an optional Discord webhook, see [[Investigation and Alerts]]
+- **Staff audit log:** `/up audit` records what staff did
+- **CoreProtect import:** `/up import-coreprotect`, see [[Migrating from CoreProtect]]
+- **Database compaction:** `/up compact`, see [[Purge]]
+- **20-line chat limit:** long results are split into clickable pages
+
+All changes are listed in the [[Changelog]].
+
 ## Documentation
 
 **Getting started**
