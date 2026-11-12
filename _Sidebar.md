@@ -15,6 +15,7 @@
 * [[Actions]]
 * [[Lookup Examples]]
 * [[Rollback and Restore]]
+* [[Investigation and Alerts]]
 * [[Purge]]
 
 **Administration**
