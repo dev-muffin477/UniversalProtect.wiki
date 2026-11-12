@@ -31,3 +31,4 @@
 **Help**
 * [[Troubleshooting]]
 * [[FAQ]]
+* [[Changelog]]
