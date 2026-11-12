@@ -55,6 +55,38 @@ Confirm with `[Apply]` or `/up apply`, discard with `[Cancel]` or `/up cancel`. 
 
 Large rollbacks are spread over many ticks (`rollback.time-budget-ms`), so the server keeps running smoothly.
 
+## Commands like /fill (`#command`)
+
+Block changes made with `/fill`, `/setblock` and `/clone` are logged and can be rolled back and restored with the tag `#command`. `execute ... run` is understood when the coordinates are absolute.
+
+```text
+/up rollback t:10m #command #preview      Commands of all players from the last 10 minutes
+/up rollback u:Steve t:1h #command        Only Steve's commands
+/up rollback t:1h #command r:50           Only within 50 blocks of you
+/up restore t:10m #command                Re-apply them
+/up lookup t:1h #command                  Only look at them
+```
+
+- The user is optional. Without `u:` the commands of all players are affected.
+- Without `r:` the whole server is searched, not just 10 blocks.
+- Containers and signs get their contents back.
+- Logging can be turned off with `log.command-blocks`, see [[Configuration]].
+
+Limits:
+
+- Only commands run by players are tracked, not commands from the console or command blocks.
+- A command that changes more than 262,144 blocks is not tracked.
+- `execute` with relative coordinates (`~`, `^`) or with `at`, `positioned`, `in` or `align` is ignored.
+- Commands run before this feature existed cannot be rolled back.
+
+## Crash recovery
+
+Every rollback and restore is journaled. If the server stops in the middle of one, it is resumed automatically a few seconds after the next start. The console shows a `[Recovery]` message. Not available with ClickHouse.
+
+## Reports and audit
+
+Long rollback reports are split into pages, use `/up view <n>`. Rollbacks, restores and undos are recorded in the staff audit log, see [[Investigation and Alerts]].
+
 ---
 
 **Related pages:** [[Parameters and Tags]] · [[Purge]] · [[Troubleshooting]]
