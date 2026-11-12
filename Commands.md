@@ -17,6 +17,23 @@ Main command: `/up` (aliases: `/universalprotect`, `/uprotect`)
 | `/up stats`                 | Database statistics                                            |
 | `/up status`                | Version, database and logging state                            |
 
+## More commands
+
+| Command | Permission | Description |
+| :--- | :--- | :--- |
+| `/up view <n>` | `universalprotect.use` | Show page n of the last long report (help, investigate, timeline, audit, rollback report) |
+| `/up investigate [r:15] [t:2h]` (`inv`, `incident`) | `universalprotect.admin` | Incident report for the area around you, in-game only. See [[Investigation and Alerts]] |
+| `/up timeline <player\|#entity> [t:24h] [a:...]` (`tl`) | `universalprotect.admin` | Chronological activity of a player or an entity |
+| `/up audit [t:7d] [u:<staff>]` | `universalprotect.admin` | Staff action log |
+| `/up compact t:<time> [#dry]` | `universalprotect.admin` | Summarise old block entries, see [[Purge]] |
+| `/up import-coreprotect ...` (`import`) | `universalprotect.admin` | Import CoreProtect data, **console only**. See [[Migrating from CoreProtect]] |
+
+`/up rollback` and `/up restore` also accept the tag `#command`, see [[Rollback and Restore]].
+
+## Output limit
+
+No reply is longer than 20 chat lines, wrapped lines included. Longer results are split into pages with clickable **Prev** and **Next** buttons. `/up page` continues a lookup, `/up view <n>` any other report.
+
 ## For admins with `universalprotect.admin`
 
 | Command                        | Description                                                    |
