@@ -59,6 +59,25 @@ Only for `a:chat`, `a:command` and `a:sign`. A prefix shows only matching texts,
 | `#silent`   | lookup, rollback, purge | No output to the sender                     |
 | `#optimize` | purge                   | Compact the database after deleting         |
 
+## More tags
+
+| Tag | Works with | Meaning |
+| :--- | :--- | :--- |
+| `#command` | rollback, restore, lookup | Only changes made by `/fill`, `/setblock` and `/clone` |
+| `#dry` | compact | Simulate and report, change nothing |
+| `#<entity>` | timeline | Only entries involving this entity, for example `#enderman` |
+
+## `#command` and the radius
+
+With `#command`, rollback and restore search the whole server (`#global`) unless you set `r:`. The user is optional: without `u:` the commands of all players are affected, with `u:Steve` only Steve's. See [[Rollback and Restore]].
+
+## Other commands
+
+- `/up timeline <player|#entity>` takes `t:` (default 24 hours), `a:` and `p:`.
+- `/up audit` takes `t:` (default 7 days), `u:` (a staff member) and `p:`.
+- `/up investigate` takes `r:` (default 15, at most 150) and `t:` (default 2 hours).
+- `/up compact` needs `t:` of at least 7 days.
+
 ---
 
 **Related pages:** [[Actions]] · [[Lookup Examples]] · [[Rollback and Restore]]
