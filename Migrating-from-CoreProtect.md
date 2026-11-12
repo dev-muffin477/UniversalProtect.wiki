@@ -44,6 +44,41 @@ The CoreProtect database cannot be imported directly because the schema is diffe
 
 > **Warning:** Do not run both logging plugins with rollbacks at the same time. They would change the same blocks.
 
+## Importing your CoreProtect data
+
+UniversalProtect can import an existing CoreProtect database. Run it in the **console** (`universalprotect.admin`):
+
+```text
+/up import-coreprotect sqlite                 Uses plugins/CoreProtect/database.db
+/up import-coreprotect sqlite <file>          A CoreProtect SQLite file
+/up import-coreprotect mysql <host[:port]> <database> <user> [password]
+```
+
+Options:
+
+| Option | Meaning |
+| :--- | :--- |
+| `--prefix=co_` | Table prefix of the CoreProtect tables (letters, digits and `_`) |
+| `--items` | Also import item and inventory history. Skipped by default |
+| `--force` | Import again even if imported data already exists. This creates duplicates |
+
+- Imports blocks, containers, signs, chat, commands and sessions.
+- The CoreProtect database is opened read-only and stays untouched.
+- The import runs in the background. Progress appears in the console.
+- Only one import can run at a time, and not during a database migration.
+- Imported entries work with lookup, rollback and restore like any other entry.
+
+## What else is new
+
+| Area | UniversalProtect |
+| :--- | :--- |
+| Command rollback | `/fill`, `/setblock` and `/clone` with `#command` |
+| Investigation | `/up investigate` and `/up timeline`, see [[Investigation and Alerts]] |
+| Alerts | X-ray and anomaly detection with optional Discord webhook |
+| Staff audit | `/up audit` |
+| Crash recovery | Interrupted rollbacks resume after a restart |
+| Compaction | `/up compact`, see [[Purge]] |
+
 ---
 
 **Related pages:** [[Commands]] · [[API]] · [[Networking]]

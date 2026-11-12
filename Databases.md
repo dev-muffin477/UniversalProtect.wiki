@@ -74,6 +74,10 @@ Run in the **console** only:
 | Several servers sharing one log    | MySQL          |
 | Hundreds of millions of rows       | ClickHouse     |
 
+## Compaction and recovery
+
+`/up compact` summarises old block entries to save space, see [[Purge]]. Crash recovery for interrupted rollbacks uses a journal table and is not available with ClickHouse.
+
 ---
 
 **Related pages:** [[Configuration]] · [[Purge]] · [[Troubleshooting]]

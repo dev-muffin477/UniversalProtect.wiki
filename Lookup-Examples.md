@@ -80,6 +80,33 @@ Each line looks like `5m ago │ Player action target [x y z]`.
 
 With `#verbose` you also see the entry ID and the world. With `#silent` only the result lines are shown.
 
+## Commands like /fill
+
+```text
+/up lookup t:1h #command                   Changes made by /fill, /setblock, /clone
+/up lookup u:Steve t:1h #command #summary  Summary of Steve's command changes
+```
+
+## Causes
+
+```text
+/up lookup u:#creeper t:1h r:30            What creepers destroyed
+/up lookup u:#tnt t:1h r:30 #summary       TNT damage, summarised
+```
+
+## Investigation and timeline
+
+```text
+/up investigate r:30 t:2h                  Analyze an incident around you
+/up timeline Steve t:1d                    Everything Steve did in the last day
+/up timeline Steve t:1d a:command          Only Steve's commands
+/up timeline #enderman t:1d                What endermen did
+/up timeline Steve #creeper t:1d           Steve's timeline, only entries involving creepers
+/up audit t:7d                             What staff did in the last week
+```
+
+See [[Investigation and Alerts]].
+
 ---
 
 **Related pages:** [[Parameters and Tags]] · [[Actions]] · [[Rollback and Restore]]

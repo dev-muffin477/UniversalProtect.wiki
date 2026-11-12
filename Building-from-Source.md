@@ -63,6 +63,20 @@ src/main/java/de/muffin/universalprotect/
 | `Could not resolve io.papermc.paper:paper-api` | `repo.papermc.io` is not reachable. Check network or proxy.           |
 | `cannot find symbol`                           | The Paper API version does not match. Check the version in `pom.xml`. |
 
+## More classes
+
+```text
+Pager.java                  20-line paging of all output
+Investigator.java           /up investigate and /up timeline
+AnomalyDetector.java        X-ray and other alerts
+Causes.java                 Cause tracking
+CommandRegions.java         Reads /fill, /setblock, /clone for #command
+Compactor.java              /up compact
+CoreProtectImporter.java    /up import-coreprotect
+RollbackJournal.java        Crash recovery
+StaffAudit.java             /up audit
+```
+
 ---
 
 **Related pages:** [[Installation]] · [[Troubleshooting]]

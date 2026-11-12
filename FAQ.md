@@ -32,6 +32,24 @@ Yes, with world files such as `world_nether.yml`. See [[Per-World Configuration]
 **Can I ignore specific blocks, commands or players?**
 Yes, in `blacklist.txt`. See [[Blacklist]].
 
+**Can I undo a `/fill` or `/clone`?**
+Yes. Use `#command`, for example `/up rollback t:10m #command #preview`. See [[Rollback and Restore]].
+
+**Can I import my CoreProtect data?**
+Yes, with `/up import-coreprotect` from the console. See [[Migrating from CoreProtect]].
+
+**Why is the output split into pages?**
+No reply is longer than 20 chat lines. Use the **Prev** and **Next** buttons, `/up page` or `/up view <n>`. If wrapped lines still exceed your chat window, lower `chat.width-px`.
+
+**What happens if the server crashes during a rollback?**
+It is resumed automatically after the next start. See [[Rollback and Restore]].
+
+**Can alerts go to Discord?**
+Yes. Set `detection.discord-webhook` in `config.yml`. See [[Investigation and Alerts]].
+
+**Can I see what my staff did?**
+Yes, with `/up audit`.
+
 ---
 
 **Related pages:** [[Troubleshooting]] · [[Installation]]

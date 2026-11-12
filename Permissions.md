@@ -21,6 +21,14 @@
 
 > **Warning:** `universalprotect.admin` allows rollbacks and purges. Only give it to people you fully trust.
 
+## More commands
+
+- `universalprotect.use` also covers `/up view`, `/up page` and `/up near`.
+- `universalprotect.admin` also covers `/up investigate`, `/up timeline`, `/up audit`, `/up compact` and `/up import-coreprotect`.
+- Staff alerts go to everyone with `universalprotect.admin` who has alerts turned on.
+
+Admin commands, and lookups on other players, are written to the staff audit log (`/up audit`).
+
 ---
 
 **Related pages:** [[Commands]] · [[Networking]]

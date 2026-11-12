@@ -51,6 +51,34 @@
 
 Please include: server software and version, plugin version (`/up status`), the database engine and the relevant console excerpt.
 
+## `#command` rollback finds nothing
+
+- Only commands run by players are tracked, after this feature was added.
+- Check `log.command-blocks` in `config.yml` and in the world file.
+- Commands that change more than 262,144 blocks, or use `execute` with relative coordinates, `at`, `positioned`, `in` or `align`, are not tracked.
+- Without `r:` the whole server is searched. With `u:` only that player's commands are used.
+
+## Output is wrapped or cut off
+
+Lower `chat.width-px` in `config.yml` (default 300) and run `/up reload`.
+
+## Too many or too few alerts
+
+Adjust `detection.*` in `config.yml`, see [[Configuration]]. Each player can turn alerts off with `/up alerts`.
+
+## A rollback was interrupted
+
+It resumes automatically after the next start. Look for `[Recovery]` in the console. Recovery is not available with ClickHouse.
+
+## CoreProtect import problems
+
+| Message | Cause and solution |
+| :--- | :--- |
+| `can only be started from the console` | Run `/up import-coreprotect` in the console |
+| `CoreProtect database not found` | Check the file path |
+| `already contains imported CoreProtect data` | The data was imported before. `--force` imports again and creates duplicates |
+| `Invalid table prefix` | `--prefix=` may only contain letters, digits and `_` |
+
 ---
 
 **Related pages:** [[FAQ]] · [[Databases]] · [[Configuration]]

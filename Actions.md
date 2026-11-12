@@ -70,6 +70,33 @@ Ender chest changes and broken tools are logged as items too.
 
 Players are tracked by **UUID**. Searching an old name with `u:` finds the entries of the current name, and `a:username` shows the changes.
 
+## More actions
+
+| Action | Meaning |
+| :--- | :--- |
+| `teleport` | Teleports (Paper only) |
+| `staff` | Staff actions of the audit log, see `/up audit` |
+| `agg` | Summary rows created by `/up compact` |
+
+## Changes made by commands
+
+Changes from `/fill`, `/setblock` and `/clone` are normal block entries (`block`, `+block`, `-block`). In lookups they carry a note such as `(/fill)`. Show only these entries with the tag `#command`, see [[Parameters and Tags]].
+
+## Aliases
+
+| Alias | Same as |
+| :--- | :--- |
+| `+`, `place`, `placed` | `+block` |
+| `-`, `break`, `broke` | `-block` |
+| `put`, `take` | `+container`, `-container` |
+| `inv`, `+inv`, `-inv` | `inventory`, `+inventory`, `-inventory` |
+| `use`, `interact` | `click` |
+| `join`, `login` | `+session` |
+| `quit`, `logout` | `-session` |
+| `tp` | `teleport` (Paper only) |
+| `audit` | `staff` |
+| `aggregated` | `agg` |
+
 ---
 
 **Related pages:** [[Parameters and Tags]] · [[Lookup Examples]]
