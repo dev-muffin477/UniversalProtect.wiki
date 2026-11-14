@@ -1,8 +1,8 @@
 # UniversalProtect
 
-Block, container, entity and chat logging with full rollback and restore for Paper servers. A replacement for CoreProtect with a compatible API and familiar workflow.
+Block, container, entity and chat logging with full rollback and restore for **Paper** and **Fabric** servers. A replacement for CoreProtect with a compatible API and familiar workflow.
 
-**Minecraft 26.3** · **Paper** · **Java 25** · **API v13**
+**Minecraft 26.3** · **Paper** · **Fabric** · **Java 25** · **API v13**
 
 ---
 
@@ -10,10 +10,19 @@ Block, container, entity and chat logging with full rollback and restore for Pap
 
 | Property      | Value                                            |
 |---------------|--------------------------------------------------|
-| Compatibility | Minecraft 26.3 on Paper (first release)          |
+| Compatibility | Minecraft 26.3 on Paper and Fabric (first release)          |
 | Runtime       | Java 25                                          |
 | Databases     | DuckDB (default), SQLite, MySQL, ClickHouse      |
 | API           | Modelled on CoreProtect API v13, plus networking |
+
+## Platforms
+
+One repository, one version, two editions with the same features. See [[Platforms]] for the differences.
+
+| Edition | Type | Download |
+| :--- | :--- | :--- |
+| **Paper** | Plugin for Paper servers | [Modrinth](https://modrinth.com/plugin/universalprotect) |
+| **Fabric** | Server-side mod, needs the Fabric API | [Modrinth](https://modrinth.com/mod/universalprotect-fabric-edition) |
 
 ## Capabilities
 
@@ -58,11 +67,12 @@ All changes are listed in the [[Changelog]].
 **Getting started**
 
 - [[Installation]]
+- [[Platforms]]
 - [[Building from Source]]
 - [[Configuration]]
 - [[Permissions]]
 
-**Using the plugin**
+**Using UniversalProtect**
 
 - [[Commands]]
 - [[Inspector]]

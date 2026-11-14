@@ -29,6 +29,10 @@
 
 Admin commands, and lookups on other players, are written to the staff audit log (`/up audit`).
 
+## Fabric
+
+Permissions are checked through [LuckPerms](https://luckperms.net/) or any mod that provides the Fabric Permissions API. Without one, operators (permission level 2) have all permissions above and everyone else only has the commands that need no permission. The permission nodes are the same on both platforms.
+
 ---
 
 **Related pages:** [[Commands]] · [[Networking]]

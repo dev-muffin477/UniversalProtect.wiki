@@ -78,6 +78,8 @@ With `#command`, rollback and restore search the whole server (`#global`) unless
 - `/up investigate` takes `r:` (default 15, at most 150) and `t:` (default 2 hours).
 - `/up compact` needs `t:` of at least 7 days.
 
+> **Fabric:** World names are dimension IDs. Use `#the_nether`, `#overworld` and `#the_end` instead of `#world_nether`, `#world` and `#world_the_end`. See [[Platforms]].
+
 ---
 
 **Related pages:** [[Actions]] · [[Lookup Examples]] · [[Rollback and Restore]]

@@ -2,7 +2,7 @@
 
 *Exclude users, commands, blocks and entities from logging.*
 
-`plugins/UniversalProtect/blacklist.txt` defines what is **not** logged. The file is reloaded automatically when it changes (and with `/up reload`). Comments start with `//`.
+`plugins/UniversalProtect/blacklist.txt` (Paper) or `config/universalprotect/blacklist.txt` (Fabric) defines what is **not** logged. The file is reloaded automatically when it changes (and with `/up reload`). Comments start with `//`.
 
 ## Example
 

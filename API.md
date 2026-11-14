@@ -79,6 +79,20 @@ public void onPreLog(PreLogEvent event) {
 
 The `String[]` based methods (`blockLookup(Block, int)`, `performLookup`, `performRollback`, `performRestore`, `performPurge`, `parseResult`) are kept for older plugins.
 
+## Fabric edition
+
+The API has the same structure on Fabric. Worlds are identified by dimension ID strings (`minecraft:overworld`), locations by `Loc` records and materials by registry IDs (`minecraft:stone`). This replaces the Bukkit `World`, `Location` and `Material` types of the Paper edition.
+
+```java
+UniversalProtectAPI api = UniversalProtect.api();   // de.muffin.universalprotect.UniversalProtect
+```
+
+- `UniversalProtect.api()` returns `null` until the server has started. Declare a dependency in your `fabric.mod.json` (`"universalprotect": "*"`) and use the jar as a compile-only dependency.
+- Lookups: `.radius(new Loc("minecraft:overworld", 0, 64, 0), 20)` and `.includeMaterials(List.of("minecraft:diamond_ore"))`.
+- Logging: `logChat(user, location, message)` and `logCommand(user, location, command)`.
+- `PreLogEvent` is registered with `PreLogEvent.register(event -> { ... });` instead of a Bukkit listener. The event runs on the database thread, so do not touch Minecraft objects (worlds, entities) inside the handler. Schedule that work on the server thread.
+- Legacy methods take a `Loc` instead of a `Block`, for example `blockLookup(Loc, int)`.
+
 ---
 
 **Related pages:** [[Networking]] · [[Migrating from CoreProtect]]

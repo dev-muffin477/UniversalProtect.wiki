@@ -2,7 +2,7 @@
 
 *Supported engines, settings and live migration.*
 
-UniversalProtect supports four engines. Set the engine with `database.type` in `config.yml`.
+UniversalProtect supports four engines. On Paper, Paper downloads the DuckDB, ClickHouse and MySQL drivers on the first start. On Fabric all drivers are bundled in the mod. Set the engine with `database.type` in `config.yml`.
 
 | Type         | Best for                   | Notes                                                                  |
 |--------------|----------------------------|------------------------------------------------------------------------|

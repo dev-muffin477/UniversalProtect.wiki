@@ -2,6 +2,8 @@
 
 ## 2.1.0
 
+All entries apply to both editions unless marked. Paper and Fabric are now developed in one repository, see [[Platforms]].
+
 ### Added
 
 - **Storage statistics:** `/up stats` now shows the space used by every log type (blocks, containers, items, entities, chat, players, interactions) with the number of rows. See [[Purge]].

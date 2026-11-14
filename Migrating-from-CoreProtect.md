@@ -79,6 +79,10 @@ Options:
 | Crash recovery | Interrupted rollbacks resume after a restart |
 | Compaction | `/up compact`, see [[Purge]] |
 
+## Importing on Fabric
+
+On Fabric there is no CoreProtect plugin folder, so copy CoreProtect's `database.db` to the server and pass its path, for example `/up import-coreprotect sqlite /path/to/database.db`. CoreProtect world names are converted to dimension IDs. On Paper, `/up import-coreprotect sqlite` finds `plugins/CoreProtect/database.db` by itself.
+
 ---
 
 **Related pages:** [[Commands]] · [[API]] · [[Networking]]

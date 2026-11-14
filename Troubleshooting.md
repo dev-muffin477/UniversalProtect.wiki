@@ -79,6 +79,18 @@ It resumes automatically after the next start. Look for `[Recovery]` in the cons
 | `already contains imported CoreProtect data` | The data was imported before. `--force` imports again and creates duplicates |
 | `Invalid table prefix` | `--prefix=` may only contain letters, digits and `_` |
 
+## Fabric: the mod does not start
+
+| Symptom                          | Cause and solution                                                                       |
+| :------------------------------- | :--------------------------------------------------------------------------------------- |
+| Missing dependency: `fabric-api` | Install the Fabric API for Minecraft 26.3 in `mods/`.                                    |
+| Loader too old                   | The mod needs Fabric Loader 0.20.0 or newer.                                             |
+| `Could not open the duckdb database` | The file must not be used by a second server, and the server user needs write access to `config/universalprotect/`. |
+
+## Fabric: some events are not logged
+
+Parts of the logging (explosions, fire, leaf decay, falling blocks, villager trades, signs) use mixins into Minecraft code. If Minecraft changes these methods, the matching mixin is skipped and the server log shows a `Mixin` warning. Everything else keeps working. Please report it with your Minecraft and mod version.
+
 ---
 
 **Related pages:** [[FAQ]] · [[Databases]] · [[Configuration]]

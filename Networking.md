@@ -2,7 +2,7 @@
 
 *Networking API for client mods.*
 
-UniversalProtect offers the networking API for client mods such as Watson or ShadowTrace. Enable it with `networking.enabled: true`.
+UniversalProtect offers the networking API for client mods such as Watson or ShadowTrace. UniversalProtect stays server-side only on both platforms. Only players who use such a client mod take part. Enable it with `networking.enabled: true`.
 
 ## Channels
 

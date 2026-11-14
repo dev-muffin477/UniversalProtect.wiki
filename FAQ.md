@@ -68,6 +68,18 @@ Delete old entries of one log type, for example `/up clear blocks t:30d`, then c
 **Are items from the creative inventory logged?**
 Yes, as `create` with the amount that was added. Turn it off with `log.creative: false`, globally or per world. See [[Configuration]].
 
+**Which edition should I use, Paper or Fabric?**
+Use the edition that matches your server software. Both have the same features, see [[Platforms]].
+
+**Can I use my data from the Paper edition on Fabric?**
+No, the data formats differ. Start with a fresh database.
+
+**Do players need to install the Fabric mod?**
+No. UniversalProtect is server-side only and works with a vanilla client. Only the server needs Fabric Loader and the Fabric API.
+
+**Does it work in singleplayer?**
+No. The Fabric edition is marked as server-only. Use a local Fabric server for tests.
+
 ---
 
 **Related pages:** [[Troubleshooting]] · [[Installation]]

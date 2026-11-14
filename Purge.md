@@ -91,6 +91,8 @@ To free space you can delete a whole log type, or only its old entries:
 
 > **Warning:** Clearing cannot be undone. Back up your database before large clears.
 
+> **Fabric:** World names are dimension IDs. Use `#the_nether`, `#overworld` and `#the_end` instead of `#world_nether`, `#world` and `#world_the_end`. See [[Platforms]].
+
 ---
 
 **Related pages:** [[Databases]] · [[Configuration]]

@@ -2,7 +2,7 @@
 
 *All options of config.yml.*
 
-All settings live in `plugins/UniversalProtect/config.yml`. Apply changes with `/up reload`.
+All settings live in `plugins/UniversalProtect/config.yml` (Paper) or `config/universalprotect/config.yml` (Fabric). Apply changes with `/up reload`.
 
 ## What is logged (`log.*`)
 
@@ -114,7 +114,7 @@ Posts alerts, staff actions and startup errors to Discord. See [[Investigation a
 
 `detection.discord-webhook` from earlier versions keeps working. Run `/up reload` after changing these keys.
 
-## Metrics (`metrics.*`)
+## Metrics (`metrics.*`, Paper only)
 
 | Key | Default | Description |
 | :--- | :--- | :--- |

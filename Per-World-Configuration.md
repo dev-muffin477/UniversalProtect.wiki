@@ -31,6 +31,10 @@ log.kills: false
 log.pickup: true
 ```
 
+## World names on Fabric
+
+On Fabric the world files live in `config/universalprotect/`. The file name can be a short name (`the_nether`, `nether`, `overworld`, `end`) or a dimension ID with an underscore for the colon, for example `the_nether.yml`. World names are dimension IDs such as `minecraft:the_nether`.
+
 ---
 
 **Related pages:** [[Configuration]] · [[Blacklist]]

@@ -4,11 +4,12 @@
 
 **Getting started**
 * [[Installation]]
+* [[Platforms]]
 * [[Building from Source]]
 * [[Configuration]]
 * [[Permissions]]
 
-**Using the plugin**
+**Using UniversalProtect**
 * [[Commands]]
 * [[Inspector]]
 * [[Parameters and Tags]]

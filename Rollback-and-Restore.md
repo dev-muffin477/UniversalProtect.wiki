@@ -87,6 +87,8 @@ Every rollback and restore is journaled. If the server stops in the middle of on
 
 Long rollback reports are split into pages, use `/up view <n>`. Rollbacks, restores and undos are recorded in the staff audit log, see [[Investigation and Alerts]].
 
+> **Fabric:** World names are dimension IDs. Use `#the_nether`, `#overworld` and `#the_end` instead of `#world_nether`, `#world` and `#world_the_end`. See [[Platforms]].
+
 ---
 
 **Related pages:** [[Parameters and Tags]] · [[Purge]] · [[Troubleshooting]]
