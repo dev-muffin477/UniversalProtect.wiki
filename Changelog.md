@@ -1,14 +1,19 @@
 # Changelog
 
-## Unreleased
+## 2.1.0
 
 ### Added
 
+- **Storage statistics:** `/up stats` now shows the space used by every log type (blocks, containers, items, entities, chat, players, interactions) with the number of rows. See [[Purge]].
+- **`/up clear <category> [t:<time>]`:** delete a whole log type or only its old entries to save space, with a confirmation step (`/up clear confirm`). The database is compacted afterwards. The staff audit log is protected. See [[Purge]].
+- **`log.creative`:** items taken from the creative inventory can be switched on or off separately, also per world. See [[Configuration]].
 - **Discord notifications:** alerts and staff actions can be posted to Discord, with separate webhooks (`discord.alerts-webhook`, `discord.audit-webhook`), an alert level filter (`discord.min-level`) and a list of staff commands to report (`discord.audit-events`). Startup errors such as an unreachable database are reported too. See [[Investigation and Alerts]] and [[Configuration]].
 - **Usage statistics (bStats):** anonymous usage statistics for the Paper edition. They can be turned off, see [[FAQ]].
 
 ### Changed
 
+- Creative inventory logging now records the amount that was really added. Before, nothing was logged when the player already had one item of that kind, so taking more of it went unnoticed. The `create` entries carry `creative` in their meta field.
+- `clear` was added to the possible values of `discord.audit-events`. The default list of new `config.yml` files includes it. Existing files need it added by hand.
 - Alerts posted to Discord start at level MEDIUM by default (`discord.min-level: 2`). Set it to `1` to receive LOW alerts as before.
 - `detection.discord-webhook` still works and is used when `discord.alerts-webhook` is empty.
 

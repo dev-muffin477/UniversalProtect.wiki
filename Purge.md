@@ -50,6 +50,47 @@ Instead of deleting, `/up compact` summarises old block entries. Groups of at le
 
 Set `retention.aggregate-after-days: 30` in [[Configuration]] to run it automatically after startup and then every 24 hours.
 
+## Storage per log type and clearing
+
+`/up stats` shows how much space each kind of log uses, for example:
+
+```text
+Storage by log type (approx.):
+   Block Logs » 1.20 GB (9400000 rows)
+   Container Logs » 450.0 MB (2100000 rows)
+   Entity Logs » 120.0 MB (800000 rows)
+   Chat Logs » 80.0 MB (600000 rows)
+```
+
+With DuckDB and SQLite the sizes are the real database file split proportionally by the size of the rows. With MySQL and ClickHouse the file size is not known to the server, so the sizes are estimates of the stored text.
+
+To free space you can delete a whole log type, or only its old entries:
+
+```text
+/up clear blocks t:30d       Block logs older than 30 days
+/up clear chat               All chat and command logs
+/up clear confirm            Really delete (within 60 seconds)
+/up clear cancel             Cancel
+```
+
+| Category       | Log types it contains                 |
+|----------------|---------------------------------------|
+| `blocks`       | block                                 |
+| `containers`   | container, inventory                  |
+| `items`        | item                                  |
+| `entities`     | kill, spawn, death, frame             |
+| `chat`         | chat, command                         |
+| `players`      | session, teleport, username           |
+| `interactions` | interact, sign                        |
+
+- `/up clear` first shows how many rows will be deleted and waits for `/up clear confirm`. The request expires after 60 seconds.
+- `t:` is optional and must be at least `1d`. Without it the whole category is cleared.
+- The database is compacted afterwards, so the file shrinks on SQLite, DuckDB, MySQL and ClickHouse.
+- The staff audit log can not be cleared. Cleared rows can not be rolled back.
+- The command needs `universalprotect.admin` and appears in the audit log. It can be posted to Discord by adding `clear` to `discord.audit-events`.
+
+> **Warning:** Clearing cannot be undone. Back up your database before large clears.
+
 ---
 
 **Related pages:** [[Databases]] · [[Configuration]]

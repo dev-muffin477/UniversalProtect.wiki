@@ -14,7 +14,7 @@ Main command: `/up` (aliases: `/universalprotect`, `/uprotect`)
 | `/up lookup 2:10`           | Page 2 with 10 lines per page                                  |
 | `/up near`                  | Lookup within a radius of 5 blocks                             |
 | `/up page [n[:lines]]`      | Another page of your last lookup                               |
-| `/up stats`                 | Database statistics                                            |
+| `/up stats`                 | Database statistics and storage per log type                                            |
 | `/up status`                | Version, database and logging state                            |
 
 ## More commands
@@ -44,6 +44,7 @@ No reply is longer than 20 chat lines, wrapped lines included. Longer results ar
 | `/up cancel`                   | Discard a `#preview`                                           |
 | `/up undo`                     | Revert your last rollback or restore                           |
 | `/up purge t:30d`              | Delete old data, see [[Purge]]                            |
+| `/up clear <category> [t:<time>]` | Delete a log type or its old entries to save space, see [[Purge]] |
 | `/up migrate-db <type>`        | Switch databases, **console only**, see [[Databases]] |
 | `/up alerts`                   | Toggle ore alerts for yourself                                 |
 | `/up consumer`                 | Pause or resume logging                                        |

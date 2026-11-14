@@ -57,6 +57,7 @@ All database options are described in [[Databases]].
 | Key | Default | Description |
 | :--- | :--- | :--- |
 | `log.command-blocks` | Yes | Track `/fill`, `/setblock` and `/clone` for `#command` rollbacks. Can be set per world |
+| `log.creative` | Yes | Items taken from the creative inventory (`create`). Can be set per world |
 | `chat.width-px` | `300` | Assumed chat width in pixels. Keeps every reply within 20 chat lines. Lower it if wrapped lines still exceed your chat window |
 | `retention.aggregate-after-days` | `0` | Run `/up compact` automatically for entries older than this many days (`0` = off, at least 7 is used). See [[Purge]] |
 | `alerts.watch-blocks` | empty | Blocks that always alert staff when broken. This is the key name in the generated `config.yml` (listed as `alerts.blocks` above). Ore detection is now handled by `detection.xray` |
@@ -107,7 +108,7 @@ Posts alerts, staff actions and startup errors to Discord. See [[Investigation a
 | `discord.alerts-webhook` | empty | Webhook URL for anomaly alerts. If empty, `detection.discord-webhook` is used |
 | `discord.audit-webhook` | empty | Webhook URL for staff actions and startup errors |
 | `discord.min-level` | `2` | Lowest alert level that is posted: `1` = LOW, `2` = MEDIUM, `3` = HIGH |
-| `discord.audit-events` | rollback, restore, undo, purge, migrate-db, import-coreprotect, compact | Staff commands that are posted. Possible values: rollback, restore, apply, undo, purge, compact, import-coreprotect, migrate-db, reload, consumer, investigate, lookup, near, timeline (the last three only when used on other players) |
+| `discord.audit-events` | rollback, restore, undo, purge, migrate-db, import-coreprotect, compact, clear | Staff commands that are posted. Possible values: rollback, restore, apply, undo, purge, clear, compact, import-coreprotect, migrate-db, reload, consumer, investigate, lookup, near, timeline (the last three only when used on other players) |
 | `discord.startup-errors` | `true` | Post startup errors such as an unreachable database. Sent to the audit webhook, or to the alerts webhook if no audit webhook is set |
 | `discord.server-name` | empty | Text shown in the footer of every message, useful with several servers |
 

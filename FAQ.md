@@ -59,6 +59,15 @@ Raise `discord.min-level` to `2` (MEDIUM and HIGH, the default) or `3` (HIGH onl
 **Does the plugin collect data?**
 The Paper edition sends anonymous usage statistics to [bStats](https://bstats.org). This includes the server software and version, Java version, operating system, player count, online mode, the plugin version and which database type is used. No player names, IP addresses or log data are sent. To turn it off, set `metrics.enabled: false` in this plugin's `config.yml`, or `enabled: false` in `plugins/bStats/config.yml` to turn it off for all plugins on the server.
 
+**How much space does each log type use?**
+`/up stats` lists block, container, item, entity, chat, player and interaction logs with their size and rows. See [[Purge]].
+
+**How do I free up space?**
+Delete old entries of one log type, for example `/up clear blocks t:30d`, then confirm with `/up clear confirm`. You can also use `/up purge t:30d` for everything or set `auto-purge-days`. See [[Purge]].
+
+**Are items from the creative inventory logged?**
+Yes, as `create` with the amount that was added. Turn it off with `log.creative: false`, globally or per world. See [[Configuration]].
+
 ---
 
 **Related pages:** [[Troubleshooting]] · [[Installation]]
