@@ -41,6 +41,7 @@ Block, container, entity and chat logging with full rollback and restore for Pap
 
 ## Recent additions
 
+- **Discord notifications:** alerts and staff actions in separate Discord channels, with an alert level filter, see [[Investigation and Alerts]]
 - **Command rollback:** undo `/fill`, `/setblock` and `/clone` with `#command`, see [[Rollback and Restore]]
 - **Investigation:** `/up investigate` and `/up timeline` show suspects, causes and a chronological history, see [[Investigation and Alerts]]
 - **Alerts:** X-ray and other anomaly detection with an optional Discord webhook, see [[Investigation and Alerts]]

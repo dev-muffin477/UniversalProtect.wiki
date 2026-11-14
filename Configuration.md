@@ -97,6 +97,28 @@ Each rule has `enabled`, `count`, `window-seconds` and `match` (a list of block 
 | `detection.mass-breaking` | off, 3000 in 10 s | breaks very many blocks (`match` empty = all blocks) |
 | `detection.container-looting` | off, 256 in 60 s | takes valuable items from containers (diamond, netherite, elytra, shulker box, totem, enchanted golden apple, beacon). Item amounts are counted |
 
+## Discord (`discord.*`)
+
+Posts alerts, staff actions and startup errors to Discord. See [[Investigation and Alerts]].
+
+| Key | Default | Description |
+| :--- | :--- | :--- |
+| `discord.enabled` | `true` | Master switch for all Discord messages |
+| `discord.alerts-webhook` | empty | Webhook URL for anomaly alerts. If empty, `detection.discord-webhook` is used |
+| `discord.audit-webhook` | empty | Webhook URL for staff actions and startup errors |
+| `discord.min-level` | `2` | Lowest alert level that is posted: `1` = LOW, `2` = MEDIUM, `3` = HIGH |
+| `discord.audit-events` | rollback, restore, undo, purge, migrate-db, import-coreprotect, compact | Staff commands that are posted. Possible values: rollback, restore, apply, undo, purge, compact, import-coreprotect, migrate-db, reload, consumer, investigate, lookup, near, timeline (the last three only when used on other players) |
+| `discord.startup-errors` | `true` | Post startup errors such as an unreachable database. Sent to the audit webhook, or to the alerts webhook if no audit webhook is set |
+| `discord.server-name` | empty | Text shown in the footer of every message, useful with several servers |
+
+`detection.discord-webhook` from earlier versions keeps working. Run `/up reload` after changing these keys.
+
+## Metrics (`metrics.*`)
+
+| Key | Default | Description |
+| :--- | :--- | :--- |
+| `metrics.enabled` | `true` | Send anonymous usage statistics to bStats. See [[FAQ]] |
+
 ---
 
 **Related pages:** [[Per World Configuration]] · [[Databases]] · [[Blacklist]]

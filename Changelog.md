@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **Discord notifications:** alerts and staff actions can be posted to Discord, with separate webhooks (`discord.alerts-webhook`, `discord.audit-webhook`), an alert level filter (`discord.min-level`) and a list of staff commands to report (`discord.audit-events`). Startup errors such as an unreachable database are reported too. See [[Investigation and Alerts]] and [[Configuration]].
+- **Usage statistics (bStats):** anonymous usage statistics for the Paper edition. They can be turned off, see [[FAQ]].
+
+### Changed
+
+- Alerts posted to Discord start at level MEDIUM by default (`discord.min-level: 2`). Set it to `1` to receive LOW alerts as before.
+- `detection.discord-webhook` still works and is used when `discord.alerts-webhook` is empty.
+
 ## 2.0.0
 
 ### Added

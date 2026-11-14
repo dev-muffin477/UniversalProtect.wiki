@@ -50,6 +50,15 @@ Yes. Set `detection.discord-webhook` in `config.yml`. See [[Investigation and Al
 **Can I see what my staff did?**
 Yes, with `/up audit`.
 
+**Can alerts and staff actions go to different Discord channels?**
+Yes. Set `discord.alerts-webhook` and `discord.audit-webhook` to webhooks of two channels. See [[Investigation and Alerts]].
+
+**How do I get fewer Discord alerts?**
+Raise `discord.min-level` to `2` (MEDIUM and HIGH, the default) or `3` (HIGH only). See [[Configuration]].
+
+**Does the plugin collect data?**
+The Paper edition sends anonymous usage statistics to [bStats](https://bstats.org). This includes the server software and version, Java version, operating system, player count, online mode, the plugin version and which database type is used. No player names, IP addresses or log data are sent. To turn it off, set `metrics.enabled: false` in this plugin's `config.yml`, or `enabled: false` in `plugins/bStats/config.yml` to turn it off for all plugins on the server.
+
 ---
 
 **Related pages:** [[Troubleshooting]] · [[Installation]]

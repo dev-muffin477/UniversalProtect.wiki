@@ -56,6 +56,21 @@ False alarms are avoided on purpose. A single large ore vein is not flagged, ore
 
 All thresholds, the Discord webhook and the rules are described in [[Configuration]] under `detection.*`.
 
+## Discord notifications
+
+Alerts, staff actions and startup errors can be posted to Discord. Create a webhook in Discord (channel settings, Integrations, Webhooks), put its URL into `config.yml` and run `/up reload`. All keys are listed in [[Configuration]] under `discord.*`.
+
+| Channel | Webhook key | What is posted |
+| :--- | :--- | :--- |
+| Alerts | `discord.alerts-webhook` | Anomaly alerts with level, rule, player, summary, world, position and a ready-to-copy `/up tp` command |
+| Audit | `discord.audit-webhook` | Staff actions from the audit log, for example rollbacks, restores, purges and migrations, with the staff member and the full command including its filters. Also startup errors such as an unreachable database |
+
+- Use two different webhooks to keep alerts and audit messages in separate channels, or the same URL for both.
+- Only alerts at or above `discord.min-level` are posted, so you can limit Discord to **MEDIUM** and **HIGH**. Alerts in the game chat are not affected.
+- Which staff commands are posted is controlled by `discord.audit-events`.
+- Messages are queued and sent with a short delay. If Discord limits the rate, the plugin waits and retries, and the server is never slowed down.
+- Mentions are disabled in all messages. Only `discord.com` webhook URLs are accepted. Keep the URL secret.
+
 ---
 
 **Related pages:** [[Commands]] · [[Rollback and Restore]] · [[Configuration]]
