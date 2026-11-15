@@ -84,9 +84,10 @@ Limits:
 When a chest, barrel or shulker box was broken, the log keeps what was inside. Rolling the break back puts the chest and its contents back. The items that were taken out when the chest was broken would normally still exist, so UniversalProtect takes them back during the rollback. This works up to `rollback.reconcile-window-minutes` after the break (one day by default):
 
 1. **Dropped items** of the same kind within `rollback.reconcile-radius` blocks of the container are removed.
-2. **Picked-up items** (needs `log.inventory`): players who picked up items near the container lose them again, from the inventory, the armor slots and the offhand.
+2. **Picked-up items** (needs `log.inventory`; since 2.1.2 these pickups are logged even when `log.pickup` is off): players who picked up items near the container lose them again, from the inventory, the armor slots and the offhand.
 3. **Moved items** (needs `log.container`): if such a player put the items into another container, they are taken from that container.
-4. **Offline players:** the items are written to `pending-reclaim.txt` and taken when the player next joins. Entries expire after 14 days. The console shows a `[Reclaim]` line.
+4. **The player who broke it** (`rollback.reconcile-breaker`): items of the container that no logged pickup explains are taken from him, from the inventory, the armor slots and the offhand. This also works for breaks that were logged before 2.1.2, but only while he is online.
+5. **Offline players:** the items are written to `pending-reclaim.txt` and taken when the player next joins. Entries expire after 14 days. The console shows a `[Reclaim]` line.
 
 The report shows the line **Duplicates prevented**. `/up undo` gives the items back to players and containers that were changed right away, but it cannot cancel entries that wait for offline players.
 
