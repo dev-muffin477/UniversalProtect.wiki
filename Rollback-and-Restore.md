@@ -95,6 +95,16 @@ If the same rollback also removes a container that items were put into (for exam
 
 Only items of the same kind (and with the same data) as the contents of the broken container are touched, and never more than that container held. A player who legitimately picked up the same kind of item near the container within the time window can lose it too, so use a shorter `rollback.reconcile-window-minutes` on busy farms. Turn the whole feature off with `rollback.reconcile-containers: false`.
 
+## Broken blocks and duplicates
+
+The same applies to every broken block, not only containers. If a player breaks a block and picks up its item, rolling the break back puts the block back, so the block would exist twice. With `rollback.reconcile-blocks` (on by default) the rollback also:
+
+- removes the block item from the ground near the block,
+- takes the item from the inventory, armor slots and offhand of the player who picked it up within five minutes of the break (needs `log.inventory`; the pickup log exists since 2.1.2),
+- queues the item for players who are offline and takes it when they next join.
+
+Never more items are taken than blocks were rolled back. Blocks whose drop differs from the block item (ores that drop raw materials, for example) are not covered. `/up undo` gives the items back to players who are online.
+
 ## Crash recovery
 
 Every rollback and restore is journaled. If the server stops in the middle of one, it is resumed automatically a few seconds after the next start. The console shows a `[Recovery]` message. Not available with ClickHouse.
