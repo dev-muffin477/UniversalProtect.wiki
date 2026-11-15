@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.1
+
+### Fixed
+
+- **Item duplication when rolling back a broken container:** a rollback of a broken chest (or any container) brought back its contents, while the items that had dropped on the ground or had been picked up by a player stayed in the world. Now the rollback removes the dropped items near the container and takes picked-up items back from players who are online. The report shows how many items were handled, and `/up undo` gives them back to the players. See [[Rollback and Restore]] and [[Configuration]].
+
 ## 2.1.0
 
 All entries apply to both editions unless marked. Paper and Fabric are now developed in one repository, see [[Platforms]].

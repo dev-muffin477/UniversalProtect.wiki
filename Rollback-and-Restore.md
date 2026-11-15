@@ -79,6 +79,15 @@ Limits:
 - `execute` with relative coordinates (`~`, `^`) or with `at`, `positioned`, `in` or `align` is ignored.
 - Commands run before this feature existed cannot be rolled back.
 
+## Broken containers and duplicates
+
+When a chest, barrel or shulker box was broken, the log keeps what was inside. Rolling the break back puts the chest and its contents back. The items that dropped when the chest was broken would normally still exist, so UniversalProtect removes them again during the rollback:
+
+1. Dropped items of the same kind within `rollback.reconcile-radius` blocks of the container are removed.
+2. Items that players picked up near the container within `rollback.reconcile-window-minutes` after the break (needs `log.inventory`) are taken from the inventories of those players, as far as they still have them and are online.
+
+The report shows the line **Duplicates prevented**. `/up undo` gives the items back to the players. Not covered: items a player has already moved into another container or traded away, and players who are offline. Turn it off with `rollback.reconcile-containers: false`.
+
 ## Crash recovery
 
 Every rollback and restore is journaled. If the server stops in the middle of one, it is resumed automatically a few seconds after the next start. The console shows a `[Recovery]` message. Not available with ClickHouse.
