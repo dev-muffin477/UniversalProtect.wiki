@@ -4,7 +4,10 @@
 
 ### Fixed
 
-- **Item duplication when rolling back a broken container:** a rollback of a broken chest (or any container) brought back its contents, while the items that had dropped on the ground or had been picked up by a player stayed in the world. Now the rollback removes the dropped items near the container and takes picked-up items back from players who are online. The report shows how many items were handled, and `/up undo` gives them back to the players. See [[Rollback and Restore]] and [[Configuration]].
+- **Item duplication when rolling back a broken container:** a rollback of a broken chest (or any container) brought back its contents, while the items that had dropped on the ground, been picked up or moved elsewhere stayed in the world. Now the rollback cleans that up for up to one day after the break: dropped items are removed, picked-up items are taken from the players (inventory, armor, offhand), items they put into other containers are taken from there, and players who are offline lose the items when they next join. See [[Rollback and Restore]] and [[Configuration]].
+- Rolling back a container together with the items that were put into it now empties the container first. Before, the container was removed first and its contents fell to the ground.
+- The rollback report has a new line **Duplicates prevented**.
+- **Fabric:** containers are recognised by their block type, no longer by the saved block data.
 
 ## 2.1.0
 

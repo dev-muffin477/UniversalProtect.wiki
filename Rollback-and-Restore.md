@@ -81,12 +81,18 @@ Limits:
 
 ## Broken containers and duplicates
 
-When a chest, barrel or shulker box was broken, the log keeps what was inside. Rolling the break back puts the chest and its contents back. The items that dropped when the chest was broken would normally still exist, so UniversalProtect removes them again during the rollback:
+When a chest, barrel or shulker box was broken, the log keeps what was inside. Rolling the break back puts the chest and its contents back. The items that were taken out when the chest was broken would normally still exist, so UniversalProtect takes them back during the rollback. This works up to `rollback.reconcile-window-minutes` after the break (one day by default):
 
-1. Dropped items of the same kind within `rollback.reconcile-radius` blocks of the container are removed.
-2. Items that players picked up near the container within `rollback.reconcile-window-minutes` after the break (needs `log.inventory`) are taken from the inventories of those players, as far as they still have them and are online.
+1. **Dropped items** of the same kind within `rollback.reconcile-radius` blocks of the container are removed.
+2. **Picked-up items** (needs `log.inventory`): players who picked up items near the container lose them again, from the inventory, the armor slots and the offhand.
+3. **Moved items** (needs `log.container`): if such a player put the items into another container, they are taken from that container.
+4. **Offline players:** the items are written to `pending-reclaim.txt` and taken when the player next joins. Entries expire after 14 days. The console shows a `[Reclaim]` line.
 
-The report shows the line **Duplicates prevented**. `/up undo` gives the items back to the players. Not covered: items a player has already moved into another container or traded away, and players who are offline. Turn it off with `rollback.reconcile-containers: false`.
+The report shows the line **Duplicates prevented**. `/up undo` gives the items back to players and containers that were changed right away, but it cannot cancel entries that wait for offline players.
+
+If the same rollback also removes a container that items were put into (for example a chest that was placed later), the items are taken out of that container first, so they do not fall to the ground.
+
+Only items of the same kind (and with the same data) as the contents of the broken container are touched, and never more than that container held. A player who legitimately picked up the same kind of item near the container within the time window can lose it too, so use a shorter `rollback.reconcile-window-minutes` on busy farms. Turn the whole feature off with `rollback.reconcile-containers: false`.
 
 ## Crash recovery
 

@@ -39,9 +39,9 @@ All settings live in `plugins/UniversalProtect/config.yml` (Paper) or `config/un
 | `preview.max-blocks`      | `20000`                      | Maximum size of a preview                                          |
 | `preview.timeout-seconds` | `120`                        | A preview expires after this time                                  |
 | `rollback.time-budget-ms` | `20`                         | Maximum time per tick that a rollback may use                      |
-| `rollback.reconcile-containers` | `true` | A rollback of a broken container removes items that were dropped or picked up after the break, so nothing is duplicated |
+| `rollback.reconcile-containers` | `true` | A rollback of a broken container takes back items that were dropped, picked up or moved to other containers after the break, so nothing is duplicated |
 | `rollback.reconcile-radius` | `10` | Blocks around the container that are searched for dropped items and pickups |
-| `rollback.reconcile-window-minutes` | `30` | Pickups up to this long after the break are taken back from the players |
+| `rollback.reconcile-window-minutes` | `1440` | How long after the break (default one day) pickups and moves are taken back |
 | `networking.enabled`      | `true`                       | Networking API for client mods                                     |
 
 ## Database section
